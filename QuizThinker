@@ -1,0 +1,87 @@
+import 'package:flutter/material.dart';
+import 'quiz_screen.dart';
+
+void main() {
+  runApp(const QuizThinkerApp());
+}
+
+class QuizThinkerApp extends StatelessWidget {
+  const QuizThinkerApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Quiz Thinker',
+      theme: ThemeData(primarySwatch: Colors.blue),
+      home: const CategoryScreen(),
+    );
+  }
+}
+
+class CategoryScreen extends StatelessWidget {
+  const CategoryScreen({super.key});
+
+  final List<String> categories = const [
+    "Math",
+    "Science",
+    "English/Grammar",
+    "History",
+    "Geography",
+    "Entertainment",
+    "Anime"
+  ];
+
+  final List<Color> colors = const [
+    Colors.red,
+    Colors.green,
+    Colors.blue,
+    Colors.orange,
+    Colors.purple,
+    Colors.teal,
+    Colors.pink
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text("Quiz Thinker")),
+      body: GridView.builder(
+        padding: const EdgeInsets.all(16),
+        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: 2,
+          crossAxisSpacing: 12,
+          mainAxisSpacing: 12,
+        ),
+        itemCount: categories.length,
+        itemBuilder: (context, index) {
+          return GestureDetector(
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => QuizScreen(category: categories[index]),
+                ),
+              );
+            },
+            child: Container(
+              decoration: BoxDecoration(
+                color: colors[index],
+                borderRadius: BorderRadius.circular(16),
+              ),
+              child: Center(
+                child: Text(
+                  categories[index],
+                  style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold),
+                  textAlign: TextAlign.center,
+                ),
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
